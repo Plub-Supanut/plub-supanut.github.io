@@ -186,7 +186,7 @@ header,main,footer{position:relative;z-index:1}
       <div class="sec-head">
         <div>
           <h2 id="links-title">เว็บที่เปิดบ่อย</h2>
-          <p>4 ลิงก์</p>
+          <p>5 ลิงก์</p>
         </div>
       </div>
       <div class="cards">
@@ -208,6 +208,11 @@ header,main,footer{position:relative;z-index:1}
         <a class="card" href="https://plub-supanut.github.io/mt5-ai-performance/">
           <h3>MT5 AI Performance</h3>
           <p>แดชบอร์ดผลเทรดจริง — equity curve ประวัติเทรด บทเรียนจาก AI และ decision journal</p>
+          <span class="go">เปิดเว็บ →</span>
+        </a>
+        <a class="card" href="https://plub-supanut.github.io/medumore-challenge-mentor/">
+          <h3>MedUMORE Challenge Mentor</h3>
+          <p>โพยติวพี่เลี้ยงหมอขอชาเลนจ์ — 19 หัวข้อ + 186 การ์ดซูโม่ สอบทานครบ 193 คลิป Hub</p>
           <span class="go">เปิดเว็บ →</span>
         </a>
       </div>
@@ -262,6 +267,11 @@ header,main,footer{position:relative;z-index:1}
     if (days === 1) return 'เมื่อวาน';
     if (days < 30) return days + ' วันก่อน';
     return d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' });
+  }
+  function latestIso(r) {
+    var p = r.pushed_at ? Date.parse(r.pushed_at) : 0;
+    var u = r.updated_at ? Date.parse(r.updated_at) : 0;
+    return p >= u ? (r.pushed_at || r.updated_at || '') : (r.updated_at || r.pushed_at || '');
   }
 
   /* Link resolution: repo.homepage -> Pages API html_url -> derived project
@@ -334,7 +344,7 @@ header,main,footer{position:relative;z-index:1}
         ' aria-label="' + openAria(r, link.live) + '">' +
         '<span class="name">' + esc(r.name) + '</span>' +
         '<span class="desc">' + esc(r.description || 'ไม่มีคำอธิบาย') + '</span>' +
-        '<span class="meta">' + esc(r.language || '') + (r.language ? ' · ' : '') + esc(when(r.updated_at)) + '</span>' +
+        '<span class="meta">' + esc(r.language || '') + (r.language ? ' · ' : '') + esc(when(latestIso(r))) + '</span>' +
         (link.live ? '' : '<span class="row-gh">GitHub ↗</span>') +
       '</a>';
       return '<div class="row">' + main + (link.live ? githubAnchor(r, 'row-gh', 'GitHub ↗') : '') + '</div>';
@@ -348,7 +358,7 @@ header,main,footer{position:relative;z-index:1}
       var main = '<a class="panel-main" href="' + esc(link.href) + '" target="_blank" rel="noopener noreferrer"' +
         ' aria-label="' + openAria(r, link.live) + '">' +
         '<span class="n">' + esc(r.name) + '</span>' +
-        '<span class="t">' + esc(when(r.updated_at)) + '</span>' +
+        '<span class="t">' + esc(when(latestIso(r))) + '</span>' +
         (link.live ? '' : '<span class="panel-gh">GitHub</span>') +
       '</a>';
       return '<div class="panel-item">' + main + (link.live ? githubAnchor(r, 'panel-gh', 'GitHub') : '') + '</div>';
@@ -356,10 +366,11 @@ header,main,footer{position:relative;z-index:1}
   }
 
   function boot() {
-    fetch('https://api.github.com/users/' + OWNER + '/repos?per_page=100&sort=updated', { headers: { Accept: 'application/vnd.github+json' } })
+    fetch('https://api.github.com/users/' + OWNER + '/repos?per_page=100&sort=pushed', { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (repos) {
         var publicRepos = (repos || []).filter(function (r) { return !r.fork && !r.archived; });
+        publicRepos.sort(function (a, b) { return Date.parse(latestIso(b)) - Date.parse(latestIso(a)); });
         return Promise.all(publicRepos.map(function (r) {
           return resolveLink(r).then(function (link) { return { repo: r, link: link }; });
         }));

@@ -20,13 +20,13 @@
 
 ## Overview
 
-หน้าแรกส่วนตัวของ **Plub** — รวมลิงก์ที่เปิดบ่อย (ECG Field Guide, Elective Guide, ER & Trauma, MT5 AI Performance) และรายการ repo จาก GitHub ไว้หน้าเดียว
+หน้าแรกส่วนตัวของ **Plub** — รวมลิงก์ที่เปิดบ่อย (ECG Field Guide, Elective Guide, ER & Trauma, MT5 AI Performance, MedUMORE Challenge Mentor) และรายการ repo จาก GitHub ไว้หน้าเดียว
 
 ตัวหน้าเว็บเป็น static ล้วน ไม่มี build step, ไม่มี dependency และไม่เก็บข้อมูลผู้ใช้ — เปิดจากมือถือหรือคอมได้ทันที
 
 ## Features
 
-- **ลิงก์ที่ใช้บ่อย** — การ์ด 4 ใบ เปิดเว็บได้ตรง ไม่ต้องจำ URL
+- **ลิงก์ที่ใช้บ่อย** — การ์ด 5 ใบ เปิดเว็บได้ตรง ไม่ต้องจำ URL
 - **repo ล่าสุด** — ดึงจาก GitHub API ทุกครั้งที่เปิดหน้า กรอง fork/archived ออก
 - **ลิงก์ชี้หน้าเว็บจริง** — repo ที่มี Pages จะพาไปหน้าเว็บผลลัพธ์ และมีลิงก์ "GitHub ↗" แยกไว้ให้ชัดเจน (ดูกติกาด้านล่าง)
 - **ค้นหา repo** — พิมพ์ชื่อหรือคำอธิบายเพื่อกรองได้ทันที
