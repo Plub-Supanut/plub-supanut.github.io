@@ -4,7 +4,7 @@
   <p><strong>Daily Launcher &amp; Project Index</strong> — Swiss Editorial Index สำหรับลิงก์การเงิน การแพทย์ และ GitHub repos</p>
   <p>
     <a href="https://plub-supanut.github.io/"><img src="https://img.shields.io/badge/live-plub--supanut.github.io-D92B2B?style=flat-square" alt="Live site"></a>
-    <img src="https://img.shields.io/badge/version-v2.0.0%20(pending%20tag)-111214?style=flat-square" alt="Version v2.0.0">
+    <a href="https://github.com/Plub-Supanut/plub-supanut.github.io/releases/latest"><img src="https://img.shields.io/github/v/release/Plub-Supanut/plub-supanut.github.io?style=flat-square&color=111214" alt="Latest release"></a>
     <a href="https://github.com/Plub-Supanut/plub-supanut.github.io/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Plub-Supanut/plub-supanut.github.io/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
     <img src="https://img.shields.io/badge/static-no%20build-5C6066?style=flat-square" alt="Static, no build">
   </p>
