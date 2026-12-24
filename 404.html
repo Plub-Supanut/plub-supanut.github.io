@@ -1,3 +1,51 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ไม่พบหน้านี้ — Plub</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" /><link rel="stylesheet" href="data:text/css,"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F8F5EE;color:#101419;font-family:"IBM Plex Sans Thai",system-ui,sans-serif;padding:24px}main{max-width:520px;text-align:center}a{color:#8B1E31}h1{font-size:2rem;margin:0 0 10px}p{color:#59636F;line-height:1.7}</style></head><body><main><img src="assets/logo-mark.svg" width="56" height="56" alt="Plub" style="border-radius:14px;margin-bottom:10px" />
-    <h1>ไม่พบหน้านี้</h1><p>ลิงก์อาจเปลี่ยนไปแล้ว — กลับไปที่หน้าแรกได้เลย</p><p><a href="/">← กลับหน้าแรก Plub</a></p></main></body></html>
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<title>ไม่พบหน้านี้ — Plub Supanut</title>
+<meta name="theme-color" content="#FAF9F7" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml" />
+<script>
+(function () {
+  var mode = 'auto';
+  try {
+    var saved = localStorage.getItem('plub.theme');
+    if (saved === 'light' || saved === 'dark' || saved === 'auto') mode = saved;
+  } catch (e) {}
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var effective = mode === 'auto' ? (prefersDark ? 'dark' : 'light') : mode;
+  document.documentElement.dataset.themeMode = mode;
+  document.documentElement.dataset.theme = effective;
+  var bg = effective === 'dark' ? '#0B0C0E' : '#FAF9F7';
+  document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', bg); });
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="Plub Supanut หน้าแรก">
+      <img src="/assets/logo-mark.svg" width="24" height="24" alt="" style="border-radius:5px" />
+      <span>PLUB</span>
+    </a>
+    <a class="util-gh" href="https://github.com/Plub-Supanut" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+</header>
+
+<main class="wrap notfound-main">
+  <section class="notfound-card" aria-labelledby="nf-title">
+    <p class="notfound-code">404 / NOT FOUND</p>
+    <h1 class="notfound-title" id="nf-title">ไม่พบหน้านี้</h1>
+    <p class="notfound-desc">ลิงก์อาจย้ายที่หรือถูกพิมพ์ผิด — กลับไปยังหน้าดัชนีหลักเพื่อค้นหาเว็บหรือ repo ที่ต้องการ</p>
+    <a class="notfound-btn" href="/">← กลับหน้าแรก Plub</a>
+  </section>
+</main>
+</body>
+</html>
