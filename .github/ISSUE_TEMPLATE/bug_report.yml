@@ -1,0 +1,32 @@
+name: Bug report / แจ้งปัญหา
+description: รายงานลิงก์เสีย การแสดงผลผิดพลาด หรือปัญหาคีย์ลัดบน plub-supanut.github.io
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: ปัญหาที่พบ (What happened?)
+      description: อธิบายอาการและสิ่งที่คาดว่าจะเกิดขึ้น
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: อุปกรณ์และเบราว์เซอร์
+      placeholder: เช่น Chrome 131 / Windows 11 หรือ Safari / iOS 18
+  - type: dropdown
+    id: theme
+    attributes:
+      label: ธีมที่ใช้งาน
+      options:
+        - Auto
+        - Light
+        - Dark
+  - type: textarea
+    id: steps
+    attributes:
+      label: ขั้นตอนที่ทำให้เกิดซ้ำ
+      placeholder: |
+        1. เปิดหน้าแรก
+        2. กด ...
+        3. พบว่า ...

@@ -1,18 +1,21 @@
 <div align="center">
-  <img src="assets/logo-mark.svg" width="76" alt="Plub logo" />
-  <h1>Plub</h1>
-  <p><strong>รวมลิงก์ที่ใช้บ่อยและ repo ล่าสุด</strong> — หน้าเดียวสำหรับเปิดใช้งานจริง</p>
+  <img src="assets/logo-mark.svg" width="68" alt="Plub logo" />
+  <h1>Plub Supanut</h1>
+  <p><strong>Daily Launcher &amp; Project Index</strong> — Swiss Editorial Index สำหรับลิงก์การเงิน การแพทย์ และ GitHub repos</p>
   <p>
-    <a href="https://plub-supanut.github.io/"><img src="https://img.shields.io/badge/live-plub--supanut.github.io-8B1E31?style=flat-square" alt="Live site"></a>
-    <a href="https://github.com/Plub-Supanut/plub-supanut.github.io/commits/main"><img src="https://img.shields.io/github/last-commit/Plub-Supanut/plub-supanut.github.io?style=flat-square&label=last%20update" alt="Last commit"></a>
-    <img src="https://img.shields.io/badge/static-no%20build-2f5d8a?style=flat-square" alt="Static, no build">
+    <a href="https://plub-supanut.github.io/"><img src="https://img.shields.io/badge/live-plub--supanut.github.io-D92B2B?style=flat-square" alt="Live site"></a>
+    <img src="https://img.shields.io/badge/version-v2.0.0%20(pending%20tag)-111214?style=flat-square" alt="Version v2.0.0">
+    <a href="https://github.com/Plub-Supanut/plub-supanut.github.io/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Plub-Supanut/plub-supanut.github.io/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
+    <img src="https://img.shields.io/badge/static-no%20build-5C6066?style=flat-square" alt="Static, no build">
   </p>
   <p>
     <a href="https://plub-supanut.github.io/"><strong>เปิดเว็บ</strong></a>
     &nbsp;·&nbsp;
-    <a href="https://github.com/Plub-Supanut/plub-standard/blob/main/GITHUB_STANDARD.md">Project standard</a>
+    <a href="docs/DESIGN.md">Design System</a>
     &nbsp;·&nbsp;
-    <a href="https://github.com/Plub-Supanut">GitHub</a>
+    <a href="CHANGELOG.md">Changelog</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/Plub-Supanut/plub-standard/blob/main/GITHUB_STANDARD.md">Project standard</a>
   </p>
 </div>
 
@@ -20,73 +23,93 @@
 
 ## Overview
 
-หน้าแรกส่วนตัวของ **Plub** — รวมลิงก์ที่เปิดบ่อย (ECG Field Guide, Elective Guide, ER & Trauma, MT5 AI Performance, MedUMORE Challenge Mentor, PLUB:Portfolio, Portfolio SSOT) และรายการ repo จาก GitHub ไว้หน้าเดียว
+หน้าแรกส่วนตัวของ **Plub** ออกแบบใหม่ในสไตล์ **Swiss Editorial Index** (`Asymmetric Swiss Index Ledger`) เพื่อทำ 2 หน้าที่ในหน้าเดียว:
 
-ตัวหน้าเว็บเป็น static ล้วน ไม่มี build step, ไม่มี dependency และไม่เก็บข้อมูลผู้ใช้ — เปิดจากมือถือหรือคอมได้ทันที
+1. **Personal Daily Launcher:** เปิดเครื่องมือที่ใช้ทุกวันได้ไวที่สุดในคลิก/แตะเดียว หรือกดคีย์ลัด (`1–7`, `⌘K`, `/`) โดยเปิดแท็บใหม่เสมอ
+2. **Public Project Index:** รวบรวมโปรเจกต์การเงิน/เทรด (`01 / FINANCE`), การแพทย์/MDCU (`02 / MEDICAL`) และรายการ public GitHub repositories แบบสด (`03 / REPOSITORIES`)
+
+เป็น static HTML/CSS/JS ล้วน ไม่มี build step ไม่มี runtime dependency และไม่เก็บข้อมูลผู้ใช้ (ยกเว้นธีมใน `localStorage` และผล cache ลิงก์ใน `sessionStorage`)
+
+## Quick start
+
+```bash
+python3 -m http.server 8777
+# เปิด http://127.0.0.1:8777
+```
 
 ## Features
 
-- **ลิงก์ที่ใช้บ่อย** — การ์ด 7 ใบ เปิดเว็บได้ตรง ไม่ต้องจำ URL
-- **repo ล่าสุด** — ดึงจาก GitHub API ทุกครั้งที่เปิดหน้า กรอง fork/archived ออก
-- **ลิงก์ชี้หน้าเว็บจริง** — repo ที่มี Pages จะพาไปหน้าเว็บผลลัพธ์ และมีลิงก์ "GitHub ↗" แยกไว้ให้ชัดเจน (ดูกติกาด้านล่าง)
-- **ค้นหา repo** — พิมพ์ชื่อหรือคำอธิบายเพื่อกรองได้ทันที
-- **อัปเดตล่าสุด** — แสดง 3 repo ที่เพิ่งอัปเดต ในแผงด้านขวา
-- **เบาและเร็ว** — ไฟล์ HTML เดียว + assets ไม่มี framework
-- **พื้นหลัง dynamic** — orbs เคลื่อนไหวช้า ๆ และขยับตามเมาส์ (หยุดอัตโนมัติเมื่อระบบตั้งค่า reduced motion)
-- **รองรับ dark mode** — ตามการตั้งค่าระบบ
-
-## กติกาลิงก์ (Links)
-
-- **ลิงก์หลักชี้หน้าเว็บผลลัพธ์เสมอ** — ถ้า repo มีเว็บที่เปิดได้ การคลิกแถวคือเปิดเว็บจริง
-- **GitHub เป็นลิงก์รองที่ติดป้าย** — มีป้าย "GitHub ↗" แยกชัดเจน ไม่แอบพาไป GitHub แทนเว็บ
-- **repo ที่ไม่มีเว็บ** — แถวยังพาไป GitHub ได้ แต่ป้ายท้ายแถวจะเขียนว่า "GitHub" ไม่ใช่ "เปิดเว็บ"
-- **ลำดับการหาลิงก์** — `homepage` ของ repo → Pages API (`/repos/{owner}/{repo}/pages` → `html_url`) → URL มาตรฐาน `https://<owner>.github.io/<repo>/` เมื่อ `has_pages` เป็น true (เพราะ Pages API ตอบ 404 ให้ request ที่ไม่ได้ล็อกอิน) → `html_url` ของ GitHub; ผลลัพธ์ถูก cache ใน `sessionStorage` ต่อ session
-- **ลิงก์ภายนอก** — เปิดแท็บใหม่ด้วย `target="_blank" rel="noopener noreferrer"` และมี focus ring ให้เห็นชัดเมื่อใช้คีย์บอร์ด
-
-### Link guard
-
-workflow [`link-guard.yml`](.github/workflows/link-guard.yml) รันทุก push บน `main`, ทุกวันตาม cron และสั่งมือผ่าน `workflow_dispatch` โดยใช้ [`link-guard.sh`](.github/scripts/link-guard.sh) (bash + curl + jq):
-
-- ไล่ทุก repo สาธารณะที่ไม่ใช่ fork และไม่ใช่ archived
-- repo ที่เปิด Pages ต้องมี `homepage` เป็น URL `https://` ที่ตรงกับ Pages URL (เทียบโดยไม่คิด `/` ท้าย)
-- ต้องเรียก URL นั้นแล้วได้ HTTP 200 (มี retry สำหรับ Pages ที่เพิ่ง deploy)
-- ถ้าไม่ผ่าน จะฟ้องเป็นบรรทัดเดียว ระบุชื่อ repo, ค่าที่ควรเป็น และคำสั่งแก้ เช่น `gh repo edit Plub-Supanut/<repo> --homepage <url>`
-
+- **Finance-first launcher order** — `01 / FINANCE` (`1–3`) ขึ้นก่อน `02 / MEDICAL` (`4–7`) พร้อมป้าย `PRIVATE` / `SHEET`
+- **New-tab startpage behavior** — ลิงก์เครื่องมือและลิงก์ภายนอกทั้งหมดเปิดในแท็บใหม่ (`target="_blank" rel="noopener noreferrer"`)
+- **Command Palette (`⌘K` / `Ctrl+K` / `/`)** — ค้นหารวมทั้งเว็บที่ปักหมุดและ GitHub repos (ตัดตัวซ้ำ 4 repo ปักหมุดออก โดยยังกด `⇧Enter` เปิด GitHub ได้)
+- **Direct shortcuts (`1`–`7`)** — เปิดเครื่องมือหลักทันทีบนเดสก์ท็อป พร้อมกันพลาดเมื่อพิมพ์ในช่องค้นหาและ fallback banner เมื่อ popup ถูกบล็อก
+- **3-state Theme Switcher** — สลับ `Auto` / `Light` / `Dark` จำค่าใน `localStorage` และไม่มี flash ของสี (anti-FOUC)
+- **1-line `LATEST` strip** — แสดง repo ล่าสุดจาก GitHub API โดยข้าม `plub-supanut.github.io` เพื่อไม่ให้ลิงก์วนกลับมาหน้าเดิม
+- **Strict Link Rules & `link-guard`** — ลิงก์หลักชี้หน้าเว็บผลลัพธ์จริงเสมอ และแยก `GitHub ↗` ชัดเจน
+- **WCAG AA & Thai typography** — คู่ฟอนต์ `IBM Plex Sans Thai` + `IBM Plex Mono` ผ่านเกณฑ์คอนทราสต์ทั้ง Light/Dark รองรับ `prefers-reduced-motion` และมือถือ `390px`
 
 ## Screenshot
 
-![หน้าแรก Plub](assets/preview.png)
+![หน้าแรก Plub Supanut — Swiss Editorial Index](assets/preview.png)
+
+## Controls / Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `1` – `7` | เปิดเว็บที่ปักหมุดหมายเลขนั้นในแท็บใหม่ (นอกช่องพิมพ์) |
+| `⌘K` / `Ctrl+K` / `/` | เปิด Command Palette ค้นหาเว็บและ repos |
+| `↑` / `↓` | เลือกรายการใน Command Palette |
+| `Enter` | เปิดลิงก์หลักในแท็บใหม่ |
+| `⇧Enter` | เปิดหน้า GitHub repo (สำหรับรายการที่ผูกกับ repo) |
+| `Esc` | ปิด Command Palette |
+
+## กติกาลิงก์ (Links)
+
+- **ลิงก์หลักชี้หน้าเว็บผลลัพธ์เสมอ** — ถ้า repo มีเว็บจริง การคลิกแถวคือเปิดเว็บผลลัพธ์
+- **GitHub เป็นลิงก์รองที่ติดป้าย** — แสดงป้าย `GitHub ↗` แยกชัดเจน
+- **repo ที่ไม่มีเว็บ** — แถวพาไป GitHub พร้อมป้าย `GitHub ↗` (ไม่เขียนว่า "เปิดเว็บ")
+- **ลำดับการหาลิงก์** — `repo.homepage` → `sessionStorage` (`plub.pages.v2.*`) → `has_pages === false` → Pages API → derived `https://<owner>.github.io/<repo>/` → `repo.html_url`
+- **Link guard CI** — [`.github/workflows/link-guard.yml`](.github/workflows/link-guard.yml) และ [`.github/scripts/link-guard.sh`](.github/scripts/link-guard.sh) ตรวจทุก push, รายวัน และ `workflow_dispatch`
 
 ## Project structure
 
 ```text
-index.html      หน้าเว็บหลัก (HTML + CSS + JS)
-ecg/            สำเนา ECG Field Guide สำหรับเปิดออนไลน์
-assets/         รูป preview
-404.html        หน้า not found
-robots.txt      robots
-.nojekyll       ปิด Jekyll บน GitHub Pages
-.github/workflows/pages.yml        deploy ขึ้น GitHub Pages
-.github/workflows/link-guard.yml   ตรวจ homepage ของ repo ที่เปิด Pages
-.github/scripts/link-guard.sh      ตัวตรวจ (bash + curl + jq)
-README.md       ไฟล์นี้
+index.html                     หน้าเว็บหลัก (semantic HTML + anti-FOUC theme loader)
+404.html                       หน้า not found (แชร์ styles.css และโลโก้ผ่าน root path)
+assets/
+  styles.css                   ระบบสี/ไทป์/กริด Swiss Editorial Index (Light & Dark)
+  app.js                       Theme engine, GitHub API, Command Palette, shortcuts 1–7
+  logo-mark.svg                โลโก้ P เอียงสี Swiss Vermilion (#D92B2B)
+  favicon.svg                  ไอคอนแท็บเบราว์เซอร์
+  logo-mark-transparent.svg    โลโก้พื้นโปร่ง
+  preview.png                  ภาพตัวอย่างหน้าเว็บ (1440×900)
+  social-preview.png           ภาพ Social preview (1280×640, < 1 MB)
+ecg/                           สำเนา ECG Field Guide สำหรับเปิดออนไลน์ (คงเดิมไม่แก้)
+docs/
+  DESIGN.md                    คู่มือระบบออกแบบ
+  releases/                    Release notes (TEMPLATE.md, v2.0.0.md)
+scripts/check.mjs              Static validator (Node 22, zero dependencies)
+tests/app.test.mjs             Unit tests (node:test) สำหรับ pure logic ใน assets/app.js
+.github/workflows/
+  ci.yml                       ตรวจ check.mjs และ unit tests ทุก push/PR
+  pages.yml                    deploy ขึ้น GitHub Pages
+  link-guard.yml               ตรวจ homepage ของ repo ที่เปิด Pages
 ```
 
-## Development
+## Development & Verification
 
-ไม่ต้องติดตั้งอะไร:
+ไม่ต้องติดตั้ง npm package ใด ๆ (ใช้ Node 22 และ Python 3):
 
 ```bash
-python -m http.server 8777
-# เปิด http://127.0.0.1:8777
+node scripts/check.mjs
+node --test tests/app.test.mjs
+bash -n .github/scripts/link-guard.sh
 ```
 
-แก้ `index.html` ได้เลย — repo list มาจาก GitHub API จึงไม่ต้องแก้ไฟล์เมื่อมี repo ใหม่
+## Release policy
 
-## Standard
+โปรเจกต์นี้ทำตาม [Plub-Supanut Project Standard](https://github.com/Plub-Supanut/plub-standard/blob/main/GITHUB_STANDARD.md) — ทุกการเปลี่ยนแปลงที่ผู้ใช้เห็นมี `CHANGELOG.md`, release notes ใน `docs/releases/`, annotated tag `vX.Y.Z` และ GitHub Release
 
-โปรเจกต์นี้ทำตาม [Plub-Supanut Project Standard](https://github.com/Plub-Supanut/plub-standard/blob/main/GITHUB_STANDARD.md) — README, metadata, release และ CI
+## Attribution & License
 
-## License
-
-โค้ดของหน้านี้ © 2026 Plub-Supanut · เนื้อหาของแต่ละเว็บมีลิขสิทธิ์ตาม repo ต้นทาง
+โค้ดและการออกแบบของหน้านี้ **© 2569 Plub-Supanut — All Rights Reserved.** (สงวนสิทธิ์ทั้งหมด ไม่อนุญาตให้นำไปเผยแพร่ซ้ำโดยไม่ได้รับอนุญาต) · เนื้อหาของแต่ละเว็บปลายทางมีลิขสิทธิ์ตาม repository ต้นทาง
