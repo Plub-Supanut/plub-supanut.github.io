@@ -4,20 +4,20 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light dark" />
-<title>Plub Supanut — Daily Launcher &amp; Project Index</title>
-<meta name="description" content="เครื่องมือประจำวันและคลังโปรเจกต์ของพลับ — รวมลิงก์การเงิน การแพทย์ และ GitHub repositories ไว้ในหน้าเดียว" />
+<title>Plub Supanut — Daily Launcher</title>
+<meta name="description" content="เครื่องมือประจำวันและเว็บที่เปิดบ่อยของพลับ — รวมลิงก์การเงินและการแพทย์ไว้ในหน้าเดียว" />
 <meta name="theme-color" content="#FAF9F7" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://plub-supanut.github.io/" />
-<meta property="og:title" content="Plub Supanut — Daily Launcher &amp; Project Index" />
-<meta property="og:description" content="เครื่องมือประจำวันและคลังโปรเจกต์ของพลับ — Finance, Medical &amp; GitHub Repositories" />
+<meta property="og:title" content="Plub Supanut — Daily Launcher" />
+<meta property="og:description" content="เครื่องมือประจำวันของพลับ — Finance &amp; Medical Daily Launcher" />
 <meta property="og:image" content="https://plub-supanut.github.io/assets/social-preview.png" />
 <meta property="og:image:width" content="1280" />
 <meta property="og:image:height" content="640" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Plub Supanut — Daily Launcher &amp; Project Index" />
-<meta name="twitter:description" content="เครื่องมือประจำวันและคลังโปรเจกต์ของพลับ — Finance, Medical &amp; GitHub Repositories" />
+<meta name="twitter:title" content="Plub Supanut — Daily Launcher" />
+<meta name="twitter:description" content="เครื่องมือประจำวันของพลับ — Finance &amp; Medical Daily Launcher" />
 <meta name="twitter:image" content="https://plub-supanut.github.io/assets/social-preview.png" />
 <link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/logo-mark.svg" />
@@ -58,12 +58,12 @@
     </a>
 
     <div class="util-group">
-      <button type="button" class="util-btn util-cmd" id="cmdTrigger" aria-label="ค้นหาเว็บและ repo">
+      <button type="button" class="util-btn util-cmd" id="cmdTrigger" aria-label="ค้นหาเว็บที่ปักหมุด">
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
           <circle cx="7" cy="7" r="4.5" />
           <path d="M10.5 10.5L14 14" />
         </svg>
-        <span class="util-label">ค้นหาเว็บ &amp; repo</span>
+        <span class="util-label">ค้นหาเว็บ</span>
         <kbd class="cmd-kbd" id="cmdKbd">⌘K</kbd>
       </button>
 
@@ -85,13 +85,8 @@
     <div class="masthead-grid">
       <div>
         <h1 id="top">Plub Supanut</h1>
-        <p class="masthead-desc">เครื่องมือประจำวันและคลังโปรเจกต์ของพลับ</p>
+        <p class="masthead-desc">เครื่องมือประจำวันและเว็บที่เปิดบ่อยของพลับ</p>
       </div>
-    </div>
-
-    <div class="latest-strip" id="latestStrip" aria-live="polite">
-      <span class="latest-prefix"><span class="latest-square" aria-hidden="true"></span>LATEST</span>
-      <span class="latest-empty">กำลังซิงก์ล่าสุดจาก GitHub…</span>
     </div>
   </section>
 
@@ -99,7 +94,7 @@
     <div class="rail">
       <h2 class="rail-code" id="finance-heading"><span class="rail-num">01</span> / FINANCE</h2>
       <p class="rail-meta">03 tools</p>
-      <p class="rail-hint">กด 1–7 เพื่อเปิดแท็บใหม่ทันที<br />กด / หรือ <span id="railKbd">⌘K</span> เพื่อค้นหารวม</p>
+      <p class="rail-hint">กด 1–7 เพื่อเปิดแท็บใหม่ทันที<br />กด / หรือ <span id="railKbd">⌘K</span> เพื่อค้นหา</p>
     </div>
 
     <div class="ledger-list">
@@ -199,28 +194,12 @@
       </a>
     </div>
   </section>
-
-  <section class="ledger-section ledger-section--repos" id="repos" aria-labelledby="repos-heading">
-    <div class="rail">
-      <h2 class="rail-code" id="repos-heading"><span class="rail-num">03</span> / REPOSITORIES</h2>
-      <p class="rail-meta" id="repoCount">GitHub API</p>
-    </div>
-
-    <div>
-      <div class="repo-toolbar">
-        <input class="repo-filter" id="repoFilter" type="search" placeholder="กรอง repo ตามชื่อหรือคำอธิบาย…" aria-label="กรอง repo ตามชื่อหรือคำอธิบาย" autocomplete="off" />
-      </div>
-      <div class="repo-list" id="repoList">
-        <p class="repo-empty">กำลังโหลดรายการจาก GitHub…</p>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="site-footer" id="about">
   <div class="wrap footer-grid">
     <div class="rail">
-      <h2 class="rail-code"><span class="rail-num">04</span> / ABOUT</h2>
+      <h2 class="rail-code"><span class="rail-num">03</span> / ABOUT</h2>
       <p class="rail-meta">© 2569 Plub-Supanut</p>
     </div>
 
@@ -236,13 +215,13 @@
   </div>
 </footer>
 
-<dialog class="cmd-dialog" id="cmdDialog" aria-label="ค้นหาเว็บและ GitHub repositories">
+<dialog class="cmd-dialog" id="cmdDialog" aria-label="ค้นหาเว็บที่ปักหมุด">
   <div class="cmd-head">
     <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
       <circle cx="7" cy="7" r="4.5" />
       <path d="M10.5 10.5L14 14" />
     </svg>
-    <input class="cmd-input" id="cmdInput" type="search" placeholder="ค้นหาเว็บที่ปักหมุดหรือ GitHub repo…" aria-label="คำค้นหา" role="combobox" aria-expanded="true" aria-controls="cmdResults" aria-autocomplete="list" autocomplete="off" />
+    <input class="cmd-input" id="cmdInput" type="search" placeholder="ค้นหาเว็บที่ปักหมุด…" aria-label="คำค้นหา" role="combobox" aria-expanded="true" aria-controls="cmdResults" aria-autocomplete="list" autocomplete="off" />
     <span class="cmd-esc" aria-hidden="true">ESC</span>
   </div>
   <div class="cmd-results" id="cmdResults" role="listbox" aria-label="ผลลัพธ์การค้นหา"></div>

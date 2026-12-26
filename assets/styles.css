@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PLUB SUPANUT — Swiss Editorial Index (v2.0.0)
+   PLUB SUPANUT — Swiss Editorial Index (v2.0.1)
    Approach A: Asymmetric Swiss Index Ledger (220px sticky rail + 1fr ledger)
    Monochrome Architectural surfaces + Swiss Vermilion signal accent
    ========================================================================== */
@@ -219,7 +219,7 @@ input {
 
 .util-cmd {
   color: var(--muted);
-  min-width: 204px;
+  min-width: 184px;
   justify-content: flex-start;
 }
 
@@ -264,10 +264,10 @@ input {
 }
 
 /* --------------------------------------------------------------------------
-   Masthead & 1-Line LATEST Strip
+   Compact Masthead
    -------------------------------------------------------------------------- */
 .masthead {
-  padding: 32px 0 20px;
+  padding: 24px 0 4px;
 }
 
 .masthead-grid {
@@ -296,118 +296,12 @@ input {
   text-wrap: pretty;
 }
 
-.latest-strip {
-  margin-top: 20px;
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 44px;
-  font-size: 13px;
-}
-
-.latest-prefix {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  color: var(--ink);
-  flex-shrink: 0;
-}
-
-.latest-square {
-  width: 6px;
-  height: 6px;
-  background: var(--accent);
-  flex: none;
-}
-
-.latest-content {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  flex: 1;
-  flex-wrap: wrap;
-}
-
-.latest-main {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  min-width: 0;
-  text-decoration: none;
-  color: var(--ink);
-  line-height: 1.5;
-}
-
-.latest-main:hover .latest-name {
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.latest-name {
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.latest-date {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.latest-gh,
-.latest-gh-inline {
-  font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--muted);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.latest-gh {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  text-decoration: underline;
-  text-decoration-color: var(--line-control);
-  text-underline-offset: 4px;
-}
-
-.latest-gh:hover {
-  color: var(--accent-text);
-  text-decoration-color: var(--accent);
-}
-
-.latest-empty {
-  color: var(--muted);
-  font-size: 13px;
-}
-
 /* --------------------------------------------------------------------------
    Asymmetric Swiss Index Ledger
    -------------------------------------------------------------------------- */
 .ledger-section {
   padding: 28px 0 4px;
   scroll-margin-top: calc(var(--topbar-h) + 16px);
-}
-
-.ledger-section--repos {
-  padding-top: 36px;
 }
 
 .rail {
@@ -577,154 +471,7 @@ input {
 }
 
 /* --------------------------------------------------------------------------
-   03 / REPOSITORIES
-   -------------------------------------------------------------------------- */
-.repo-toolbar {
-  margin-bottom: 12px;
-}
-
-.repo-filter {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 14px;
-  border: 1px solid var(--line-control);
-  border-radius: 2px;
-  background: var(--bg-subtle);
-  color: var(--ink);
-  font-size: 14px;
-  line-height: 1.4;
-  transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
-}
-
-.repo-filter::placeholder {
-  color: var(--muted);
-}
-
-.repo-filter:focus {
-  background: var(--bg-elevated);
-  border-color: var(--accent);
-}
-
-.repo-list {
-  border-top: 1px solid var(--line-strong);
-}
-
-.repo-row {
-  position: relative;
-  display: flex;
-  align-items: stretch;
-  border-bottom: 1px solid var(--line);
-  transition: background-color 140ms var(--ease);
-}
-
-.repo-row:hover {
-  background: var(--bg-subtle);
-}
-
-.repo-main {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  padding: 14px 12px 14px 14px;
-  min-height: 44px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-decoration: none;
-  color: inherit;
-  line-height: 1.5;
-}
-
-.repo-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 16px;
-  flex-wrap: wrap;
-}
-
-.repo-name {
-  font-family: var(--mono);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink);
-  line-height: 1.4;
-}
-
-.repo-main:hover .repo-name {
-  color: var(--accent-text);
-}
-
-.repo-meta {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.repo-desc {
-  margin: 4px 0 0;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--ink-2);
-  text-wrap: pretty;
-}
-
-.repo-arrow {
-  display: none;
-}
-
-.repo-gh {
-  flex: none;
-  align-self: center;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 34px;
-  margin-right: 8px;
-  padding: 0 10px;
-  border: 1px solid var(--line-control);
-  border-radius: 2px;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 11.5px;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: border-color 140ms var(--ease), color 140ms var(--ease), background-color 140ms var(--ease);
-}
-
-a.repo-gh:hover {
-  border-color: var(--accent);
-  color: var(--accent-text);
-  background: var(--accent-soft);
-}
-
-.repo-gh--inline {
-  position: static;
-  margin-top: 8px;
-  margin-right: 0;
-  align-self: flex-start;
-  color: var(--faint);
-}
-
-.repo-empty {
-  margin: 0;
-  padding: 20px 2px;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.repo-empty a {
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* --------------------------------------------------------------------------
-   Footer (04 / ABOUT)
+   Footer (03 / ABOUT)
    -------------------------------------------------------------------------- */
 .site-footer {
   margin-top: 48px;
@@ -881,10 +628,6 @@ a.repo-gh:hover {
   color: var(--accent-text);
 }
 
-.cmd-key--repo {
-  color: var(--muted);
-}
-
 .cmd-copy {
   min-width: 0;
 }
@@ -944,8 +687,7 @@ a.repo-gh:hover {
   color: var(--accent-text);
 }
 
-.cmd-empty,
-.cmd-note {
+.cmd-empty {
   padding: 16px;
   font-size: 13px;
   color: var(--muted);
@@ -1096,67 +838,7 @@ a.repo-gh:hover {
   }
 
   .masthead {
-    padding: 36px 0 24px;
-  }
-
-  .repo-row:not(.repo-row--git) .repo-main {
-    padding-right: 16px;
-  }
-}
-
-@media (max-width: 839px) {
-  .latest-gh,
-  .repo-gh {
-    min-height: 44px;
-  }
-}
-
-@media (min-width: 600px) {
-  .repo-row--git .repo-main {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 16px;
-    align-items: center;
-    padding-right: 8px;
-  }
-
-  .repo-row--git .repo-head,
-  .repo-row--git .repo-desc {
-    grid-column: 1;
-  }
-
-  .repo-row--git .repo-gh--inline {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    margin: 0;
-    align-self: center;
-  }
-}
-
-@media (max-width: 599px) {
-  .repo-row {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .repo-main {
-    padding: 14px 10px 8px;
-  }
-
-  .repo-row--git .repo-main {
-    padding-bottom: 14px;
-  }
-
-  .repo-gh:not(.repo-gh--inline) {
-    align-self: flex-start;
-    margin: 0 10px 14px;
-    min-height: 44px;
-    padding: 0 14px;
-  }
-
-  .repo-gh--inline {
-    min-height: 44px;
-    padding: 0 14px;
+    padding: 32px 0 8px;
   }
 }
 
@@ -1165,14 +847,7 @@ a.repo-gh:hover {
     width: calc(100% - 32px);
   }
 
-  .util-cmd {
-    min-width: 44px;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    justify-content: center;
-  }
-
+  .util-cmd,
   .util-theme {
     min-width: 44px;
     width: 44px;
@@ -1189,18 +864,6 @@ a.repo-gh:hover {
   .util-gh {
     min-height: 44px;
     padding: 0 10px;
-  }
-
-  .latest-strip {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 4px;
-    padding: 12px 0;
-  }
-
-  .latest-content {
-    width: 100%;
-    justify-content: space-between;
   }
 
   .launcher-row {
