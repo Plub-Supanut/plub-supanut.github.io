@@ -3,6 +3,18 @@
 All notable changes to `plub-supanut.github.io` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] — 2026-12-26
+
+### Added
+- Added 2 new Google Cloud Run medical launchers under `02 / MEDICAL`:
+  - **`[8]` MDCU EBM 3000502** (`https://ebm-3000502-master-dkeewpkxua-de.a.run.app/`)
+  - **`[9]` OB/GYN Exam Prep** (`https://obgyn-prep.cloud.run/`)
+- Added `isLauncherShortcutKey()` helper in `assets/app.js` and expanded direct keyboard shortcuts from `1–7` to `1–9`.
+
+### Changed
+- Updated `02 / MEDICAL` rail count to `06 tools · MDCU` and shortcut hint to `กด 1–9`.
+- Refreshed `assets/preview.png`, `assets/social-preview.png` (`INDEX / V2.1`), `docs/DESIGN.md`, `README.md`, `scripts/check.mjs`, and `tests/app.test.mjs`.
+
 ## [2.0.1] — 2026-12-26
 
 ### Removed
