@@ -30,6 +30,7 @@ const STANDARD_FILES = [
   'CHANGELOG.md',
   'docs/releases/TEMPLATE.md',
   'docs/releases/v2.0.0.md',
+  'docs/releases/v2.0.1.md',
   '.gitignore',
   '.gitattributes',
   '.editorconfig',
@@ -51,16 +52,27 @@ const EXPECTED_LAUNCHERS = [
 ];
 
 const REQUIRED_IDS = [
-  'latestStrip',
-  'repoFilter',
-  'repoList',
-  'repoCount',
   'cmdDialog',
   'cmdInput',
   'cmdResults',
   'cmdTrigger',
   'themeToggle',
   'shortcutStatus',
+];
+
+const FORBIDDEN_INDEX_TOKENS = [
+  'latestStrip',
+  'repoFilter',
+  'repoList',
+  'repoCount',
+  '03</span> / REPOSITORIES',
+  '04</span> / ABOUT',
+];
+
+const FORBIDDEN_APPJS_TOKENS = [
+  'api.github.com',
+  'latestStrip',
+  'repoList',
 ];
 
 const errors = [];
@@ -135,6 +147,15 @@ function checkIndexHtml() {
     fail('index.html: contains legacy .backdrop or .orb class');
   }
 
+  for (const token of FORBIDDEN_INDEX_TOKENS) {
+    if (html.includes(token)) {
+      fail(`index.html: contains removed token "${token}"`);
+    }
+  }
+  if (!html.includes('03</span> / ABOUT')) {
+    fail('index.html: expected footer section renumbered to 03</span> / ABOUT');
+  }
+
   for (const id of REQUIRED_IDS) {
     const idRe = new RegExp(`\\bid=["']${id}["']`);
     if (!idRe.test(html)) {
@@ -183,6 +204,16 @@ function checkIndexHtml() {
         fail(`index.html: launcher key=${exp.key} must have rel="noopener noreferrer"`);
       }
     });
+  }
+}
+
+function checkAppJs() {
+  if (!exists('assets/app.js')) return;
+  const js = readText('assets/app.js');
+  for (const token of FORBIDDEN_APPJS_TOKENS) {
+    if (js.includes(token)) {
+      fail(`assets/app.js: contains removed GitHub API token "${token}"`);
+    }
   }
 }
 
@@ -250,6 +281,7 @@ if (!CORE_ONLY) {
 }
 checkBrandAssets();
 checkIndexHtml();
+checkAppJs();
 check404Html();
 checkSyntax();
 

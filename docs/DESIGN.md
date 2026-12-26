@@ -1,13 +1,12 @@
 # DESIGN.md — `plub-supanut.github.io` (Swiss Editorial Index)
 
-คู่มือระบบออกแบบของหน้าแรก `plub-supanut.github.io` (`v2.0.0`) — static site ไม่มี build step ค่าโทเคนทั้งหมดตรงกับ `assets/styles.css`
+คู่มือระบบออกแบบของหน้าแรก `plub-supanut.github.io` (`v2.0.1`) — static site ไม่มี build step ค่าโทเคนทั้งหมดตรงกับ `assets/styles.css`
 
 ---
 
 ## 1. ตัวตนและบทบาท
 
-- **Primary — Personal Daily Launcher:** เปิดเครื่องมือประจำวันได้ทันทีในคลิก/แตะเดียว หรือคีย์ลัด (`1–7`, `⌘K`, `/`) โดยเปิดแท็บใหม่เสมอ
-- **Secondary — Public Project Index:** ดัชนีรวมผลงานและ GitHub repositories ที่เรียบ คม สงบ และเป็นระบบ
+- **Personal Daily Launcher (Zero-network instant static):** เปิดเครื่องมือประจำวันทั้ง 7 ตัวได้ทันทีในคลิก/แตะเดียว หรือคีย์ลัด (`1–7`, `⌘K`, `/`) โดยไม่เรียก GitHub API ฝั่ง client และเปิดแท็บใหม่เสมอ
 - **ภาษาภาพ:** **Asymmetric Swiss Index Ledger** (Approach A) — พื้นขาวนวล/ดำหมึกแท้ เส้นคั่นบาง `1px` (hairline) ไม่มี blur orb ไม่มีเงาฟุ้ง ไม่มี serif และใช้สีเน้น **Swiss Vermilion** เพียงสีเดียว
 
 ## 2. โทเคนสี (WCAG AA Verified)
@@ -15,16 +14,16 @@
 | Token | Light (`[data-theme="light"]`) | Dark (`[data-theme="dark"]`) | การใช้งาน |
 |---|---|---|---|
 | `--bg` | `#FAF9F7` | `#0B0C0E` | พื้นหน้าหลัก |
-| `--bg-subtle` | `#F2F0EC` | `#14161A` | พื้น hover แถว / ช่องค้นหา / badge |
+| `--bg-subtle` | `#F2F0EC` | `#14161A` | พื้น hover แถว / badge / keycap |
 | `--bg-elevated` | `#FFFFFF` | `#181B20` | กล่อง Command Palette (`<dialog>`) |
 | `--ink` | `#111214` | `#F2F1EE` | หัวข้อหลัก / ชื่อแอป / brand mark |
 | `--ink-2` | `#3A3D42` | `#C2C5CC` | คำอธิบายภาษาไทย |
-| `--muted` | `#5C6066` | `#9398A2` | วันที่ / ภาษา / metadata |
+| `--muted` | `#5C6066` | `#9398A2` | metadata รอง / คำแนะนำใน Command Palette |
 | `--faint` | `#5F636B` | `#848994` | keycap / rail count / label ย่อย (AA ≥ 4.5:1) |
 | `--line` | `rgba(17, 18, 20, 0.12)` | `rgba(242, 241, 238, 0.12)` | เส้นคั่นตกแต่ง `1px` |
 | `--line-strong` | `rgba(17, 18, 20, 0.28)` | `rgba(242, 241, 238, 0.28)` | เส้นแบ่งหมวดหลัก |
-| `--line-control` | `rgba(17, 18, 20, 0.46)` | `rgba(242, 241, 238, 0.38)` | ขอบปุ่ม/อินพุต/keycap (WCAG 1.4.11 ≥ 3:1) |
-| `--accent` | `#D92B2B` | `#FF5A4E` | Swiss Vermilion (โลโก้, แถบ hover ซ้าย `2px`, จุด `LATEST`, focus ring) |
+| `--line-control` | `rgba(17, 18, 20, 0.46)` | `rgba(242, 241, 238, 0.38)` | ขอบปุ่ม/keycap/badge (WCAG 1.4.11 ≥ 3:1) |
+| `--accent` | `#D92B2B` | `#FF5A4E` | Swiss Vermilion (โลโก้, แถบ hover ซ้าย `2px`, focus ring) |
 | `--accent-text` | `#C42020` | `#FF5A4E` | ข้อความสีแดงบนพื้นอ่อน/tint (AA ≥ 4.8:1) |
 | `--accent-soft` | `rgba(217, 43, 43, 0.08)` | `rgba(255, 90, 78, 0.14)` | พื้นไฮไลต์รายการที่เลือกใน Command Palette |
 
@@ -45,10 +44,10 @@
 
 ## 5. สัญญาการใช้งาน (Interactive & Link Rules)
 
-- **ลำดับหมวด:** `01 / FINANCE` (`1–3`) → `02 / MEDICAL` (`4–7`) → `03 / REPOSITORIES` → `04 / ABOUT`
+- **ลำดับหมวด:** `01 / FINANCE` (`1–3`) → `02 / MEDICAL` (`4–7`) → `03 / ABOUT`
+- **Zero-network launcher:** ไม่มีแถบ `LATEST` หรือส่วนดึง GitHub API ฝั่ง client เพื่อความเรียบและเปิดติดทันที
 - **แท็บใหม่เสมอ:** ลิงก์เครื่องมือและลิงก์ภายนอกใช้ `target="_blank" rel="noopener noreferrer"`
-- **คีย์ลัด:** `1–7` เปิดเครื่องมือหลักทันทีเมื่อโฟกัสอยู่นอกช่องพิมพ์และไม่มี modifier/dialog · `⌘K` / `Ctrl+K` / `/` เปิด Command Palette (`Enter` เปิดเว็บ, `⇧Enter` เปิด GitHub บน repo ที่ผูกไว้, `Esc` ปิด) · หาก popup ถูกบล็อกแสดงลิงก์สำรองใน `#shortcutStatus` (`aria-live="polite"`)
-- **กติกาลิงก์ GitHub:** แถบ `LATEST` ข้าม `plub-supanut.github.io` (ยกเว้นไม่มี repo อื่น) · `03 / REPOSITORIES` แสดงครบทุก public repo ที่ไม่ใช่ fork/archived โดยลิงก์หลักชี้เว็บจริงเมื่อมีและแยก `GitHub ↗` เป็นลิงก์รอง · Command Palette ตัด 4 repo ปักหมุดซ้ำออกโดยเก็บ `data-repo-url` ไว้กับรายการ `PINNED`
+- **คีย์ลัด:** `1–7` เปิดเครื่องมือหลักทันทีเมื่อโฟกัสอยู่นอกช่องพิมพ์และไม่มี modifier/dialog · `⌘K` / `Ctrl K` / `/` เปิด Command Palette แยกกลุ่ม `01 / FINANCE` และ `02 / MEDICAL` (`Enter` เปิดเว็บ, `⇧Enter` เปิด GitHub บนรายการที่มี `data-repo-url`, `Esc` ปิดทันทีแม้มีคำค้น) · หาก popup ถูกบล็อกแสดงลิงก์สำรองใน `#shortcutStatus` (`aria-live="polite"`)
 
 ## 6. Motion & Accessibility
 

@@ -1,11 +1,12 @@
-(function (global) {
+(function () {
   'use strict';
 
-  var OWNER = 'Plub-Supanut';
-  var SELF_REPO = 'plub-supanut.github.io';
-  var PAGES_CACHE_PREFIX = 'plub.pages.v2.';
   var THEME_KEY = 'plub.theme';
   var THEME_ORDER = ['auto', 'light', 'dark'];
+  var SECTION_LABELS = {
+    finance: '01 / FINANCE',
+    medical: '02 / MEDICAL',
+  };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -19,136 +20,22 @@
     });
   }
 
-  function formatRelativeThaiDate(iso, nowMs) {
-    if (!iso) return '';
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return '';
-    var now = typeof nowMs === 'number' ? nowMs : Date.now();
-    var days = Math.floor((now - d.getTime()) / 86400000);
-    if (days <= 0) return 'วันนี้';
-    if (days === 1) return 'เมื่อวาน';
-    if (days < 30) return days + ' วันก่อน';
-    return d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' });
-  }
-
-  function latestIso(repo) {
-    if (!repo) return '';
-    var p = repo.pushed_at ? Date.parse(repo.pushed_at) : 0;
-    var u = repo.updated_at ? Date.parse(repo.updated_at) : 0;
-    if (!p && !u) return '';
-    return p >= u ? (repo.pushed_at || repo.updated_at || '') : (repo.updated_at || repo.pushed_at || '');
-  }
-
-  function pagesUrl(owner, name) {
-    var host = String(owner || OWNER).toLowerCase();
-    var repoName = String(name || '');
-    if (repoName.toLowerCase() === host + '.github.io') {
-      return 'https://' + host + '.github.io/';
-    }
-    return 'https://' + host + '.github.io/' + repoName + '/';
-  }
-
-  function resolveLink(repo, deps) {
-    var home = String(repo.homepage || '').trim();
-    if (home) return Promise.resolve({ href: home, live: true });
-
-    var cached = deps.getCached(repo.name);
-    if (cached !== null) {
-      return Promise.resolve(cached ? { href: cached, live: true } : { href: repo.html_url, live: false });
-    }
-
-    if (repo.has_pages === false) {
-      deps.setCached(repo.name, '');
-      return Promise.resolve({ href: repo.html_url, live: false });
-    }
-
-    return deps.probePages(repo.name).then(function (url) {
-      if (url) {
-        deps.setCached(repo.name, url);
-        return { href: url, live: true };
-      }
-      if (repo.has_pages === true) {
-        var derived = pagesUrl(deps.owner || OWNER, repo.name);
-        deps.setCached(repo.name, derived);
-        return { href: derived, live: true };
-      }
-      if (url === '') {
-        deps.setCached(repo.name, '');
-      }
-      return { href: repo.html_url, live: false };
-    });
-  }
-
-  function filterAndSortRepos(repos) {
-    return (repos || [])
-      .filter(function (r) { return r && !r.fork && !r.archived; })
-      .slice()
-      .sort(function (a, b) {
-        return (Date.parse(latestIso(b)) || 0) - (Date.parse(latestIso(a)) || 0);
-      });
-  }
-
-  function selectLatestRepo(items, selfRepoName) {
-    if (!items || !items.length) return null;
-    var selfLower = String(selfRepoName || SELF_REPO).toLowerCase();
-    for (var i = 0; i < items.length; i += 1) {
-      var name = String((items[i].repo && items[i].repo.name) || '').toLowerCase();
-      if (name && name !== selfLower) return items[i];
-    }
-    return items[0];
-  }
-
-  function buildCommandEntries(pinnedItems, repoItems) {
-    var pinnedRepoKeys = new Set();
-    var entries = [];
-
-    (pinnedItems || []).forEach(function (item) {
-      if (item.repo) {
-        pinnedRepoKeys.add(String(item.repo).toLowerCase());
-        var slashIdx = String(item.repo).indexOf('/');
-        if (slashIdx !== -1) {
-          pinnedRepoKeys.add(String(item.repo).slice(slashIdx + 1).toLowerCase());
-        }
-      }
-      entries.push({
-        section: 'PINNED',
+  function buildCommandEntries(pinnedItems) {
+    return (pinnedItems || []).map(function (item) {
+      var group = String(item.group || '');
+      return {
+        section: SECTION_LABELS[group] || 'PINNED',
         key: item.key || '',
-        group: item.group || '',
+        group: group,
         title: item.title || '',
         description: item.description || '',
         href: item.href || '',
         badge: item.badge || '',
         keywords: item.keywords || '',
-        language: '',
         live: true,
         repoUrl: item.repoUrl || '',
-      });
+      };
     });
-
-    (repoItems || []).forEach(function (item) {
-      var r = item.repo || {};
-      var fullKey = String(r.full_name || '').toLowerCase();
-      var nameKey = String(r.name || '').toLowerCase();
-      if ((fullKey && pinnedRepoKeys.has(fullKey)) || (nameKey && pinnedRepoKeys.has(nameKey))) {
-        return;
-      }
-      var link = item.link || { href: r.html_url || '', live: false };
-      entries.push({
-        section: 'REPOSITORIES',
-        key: '',
-        group: 'repo',
-        title: r.name || '',
-        description: r.description || 'ไม่มีคำอธิบาย',
-        href: link.href || r.html_url || '',
-        badge: link.live ? 'WEB' : 'GITHUB',
-        keywords: Array.isArray(r.topics) ? r.topics.join(' ') : '',
-        language: r.language || '',
-        live: Boolean(link.live),
-        repoUrl: r.html_url || '',
-      });
-    });
-
-    return entries;
   }
 
   function rankSearchEntries(entries, query) {
@@ -161,14 +48,13 @@
         var title = String(entry.title || '').toLowerCase();
         var desc = String(entry.description || '').toLowerCase();
         var keywords = String(entry.keywords || '').toLowerCase();
-        var lang = String(entry.language || '').toLowerCase();
         var group = String(entry.group || '').toLowerCase();
 
         var score = 0;
         if (title.indexOf(term) === 0) score = 4;
         else if (title.indexOf(term) !== -1) score = 3;
-        else if (keywords.indexOf(term) !== -1 || lang.indexOf(term) !== -1) score = 2;
-        else if (desc.indexOf(term) !== -1 || group.indexOf(term) !== -1) score = 1;
+        else if (keywords.indexOf(term) !== -1 || group.indexOf(term) !== -1) score = 2;
+        else if (desc.indexOf(term) !== -1) score = 1;
 
         return { entry: entry, index: index, score: score };
       })
@@ -200,17 +86,8 @@
   }
 
   var exported = {
-    OWNER: OWNER,
-    SELF_REPO: SELF_REPO,
-    PAGES_CACHE_PREFIX: PAGES_CACHE_PREFIX,
     THEME_KEY: THEME_KEY,
     esc: esc,
-    formatRelativeThaiDate: formatRelativeThaiDate,
-    latestIso: latestIso,
-    pagesUrl: pagesUrl,
-    resolveLink: resolveLink,
-    filterAndSortRepos: filterAndSortRepos,
-    selectLatestRepo: selectLatestRepo,
     buildCommandEntries: buildCommandEntries,
     rankSearchEntries: rankSearchEntries,
     nextThemeMode: nextThemeMode,
@@ -338,13 +215,8 @@
     initTheme();
 
     var pinnedItems = readPinnedItems();
-    var repoItems = [];
-    var repoState = 'loading'; // loading | ready | error
+    var allEntries = buildCommandEntries(pinnedItems);
 
-    var latestStrip = document.getElementById('latestStrip');
-    var repoCount = document.getElementById('repoCount');
-    var repoFilter = document.getElementById('repoFilter');
-    var repoList = document.getElementById('repoList');
     var cmdTrigger = document.getElementById('cmdTrigger');
     var cmdKbd = document.getElementById('cmdKbd');
     var railKbd = document.getElementById('railKbd');
@@ -359,100 +231,19 @@
       if (railKbd) railKbd.textContent = kbdLabel;
     }
 
-    function renderLatest(items) {
-      if (!latestStrip) return;
-      var latest = selectLatestRepo(items, SELF_REPO);
-      var prefix = '<span class="latest-prefix"><span class="latest-square" aria-hidden="true"></span>LATEST</span>';
-      if (!latest) {
-        latestStrip.innerHTML = prefix + '<span class="latest-empty">ยังไม่มี repo สาธารณะ</span>';
-        return;
-      }
-      var r = latest.repo;
-      var link = latest.link;
-      var dateStr = formatRelativeThaiDate(latestIso(r));
-      var aria = (link.live ? 'เปิดเว็บ ' : 'เปิด GitHub ') + r.name;
-      var main = '<a class="latest-main" href="' + esc(link.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(aria) + '">' +
-        '<span class="latest-name">' + esc(r.name) + '</span>' +
-        (dateStr ? '<span class="latest-date">· ' + esc(dateStr) + '</span>' : '') +
-        (link.live ? '' : '<span class="latest-gh-inline">GitHub ↗</span>') +
-      '</a>';
-      var secondary = link.live
-        ? '<a class="latest-gh" href="' + esc(r.html_url) + '" target="_blank" rel="noopener noreferrer" aria-label="เปิด ' + esc(r.name) + ' บน GitHub">GitHub ↗</a>'
-        : '';
-      latestStrip.innerHTML = prefix + '<div class="latest-content">' + main + secondary + '</div>';
-    }
-
-    function renderRepos() {
-      if (!repoList) return;
-      if (repoState === 'error') {
-        repoList.innerHTML = '<p class="repo-empty">โหลดรายการจาก GitHub ไม่ได้ — <a href="https://github.com/' + OWNER + '?tab=repositories" target="_blank" rel="noopener noreferrer">เปิดดูบน GitHub ↗</a></p>';
-        return;
-      }
-      if (repoState === 'loading') {
-        repoList.innerHTML = '<p class="repo-empty">กำลังโหลดรายการจาก GitHub…</p>';
-        return;
-      }
-      var rawTerm = repoFilter ? repoFilter.value : '';
-      var term = String(rawTerm || '').trim().toLowerCase();
-      var filtered = repoItems.filter(function (item) {
-        if (!term) return true;
-        var r = item.repo;
-        var hay = (r.name + ' ' + (r.description || '') + ' ' + (r.language || '')).toLowerCase();
-        return hay.indexOf(term) !== -1;
-      });
-      if (!filtered.length) {
-        repoList.innerHTML = '<p class="repo-empty">ไม่พบ repo ที่ตรงกับ "' + esc(String(rawTerm).trim()) + '"</p>';
-        return;
-      }
-      repoList.innerHTML = filtered.map(function (item) {
-        var r = item.repo;
-        var link = item.link;
-        var desc = r.description || 'ไม่มีคำอธิบาย';
-        var dateStr = formatRelativeThaiDate(latestIso(r));
-        var metaParts = [];
-        if (r.language) metaParts.push(r.language);
-        if (dateStr) metaParts.push(dateStr);
-        var meta = metaParts.join(' · ');
-        if (link.live) {
-          return '<div class="repo-row">' +
-            '<a class="repo-main" href="' + esc(link.href) + '" target="_blank" rel="noopener noreferrer" aria-label="เปิดเว็บ ' + esc(r.name) + '">' +
-              '<div class="repo-head">' +
-                '<span class="repo-name">' + esc(r.name) + '</span>' +
-                (meta ? '<span class="repo-meta">' + esc(meta) + '</span>' : '') +
-              '</div>' +
-              '<p class="repo-desc">' + esc(desc) + '</p>' +
-              '<span class="repo-arrow" aria-hidden="true">↗</span>' +
-            '</a>' +
-            '<a class="repo-gh" href="' + esc(r.html_url) + '" target="_blank" rel="noopener noreferrer" aria-label="เปิด ' + esc(r.name) + ' บน GitHub">GitHub ↗</a>' +
-          '</div>';
-        }
-        return '<div class="repo-row repo-row--git">' +
-          '<a class="repo-main" href="' + esc(r.html_url) + '" target="_blank" rel="noopener noreferrer" aria-label="เปิด GitHub ' + esc(r.name) + '">' +
-            '<div class="repo-head">' +
-              '<span class="repo-name">' + esc(r.name) + '</span>' +
-              (meta ? '<span class="repo-meta">' + esc(meta) + '</span>' : '') +
-            '</div>' +
-            '<p class="repo-desc">' + esc(desc) + '</p>' +
-            '<span class="repo-gh repo-gh--inline">GitHub ↗</span>' +
-          '</a>' +
-        '</div>';
-      }).join('');
-    }
-
     var activeIndex = 0;
     var currentResults = [];
     var lastFocused = null;
 
     function renderPalette() {
       if (!cmdResults || !cmdInput) return;
-      var entries = buildCommandEntries(pinnedItems, repoItems);
-      currentResults = rankSearchEntries(entries, cmdInput.value);
+      currentResults = rankSearchEntries(allEntries, cmdInput.value);
       if (activeIndex >= currentResults.length) activeIndex = 0;
       if (activeIndex < 0) activeIndex = Math.max(0, currentResults.length - 1);
 
       if (!currentResults.length) {
         cmdInput.removeAttribute('aria-activedescendant');
-        cmdResults.innerHTML = '<div class="cmd-empty">ไม่พบรายการที่ตรงกับคำค้น</div>';
+        cmdResults.innerHTML = '<div class="cmd-empty">ไม่พบเว็บที่ตรงกับคำค้น</div>';
         return;
       }
 
@@ -464,13 +255,11 @@
           html += '<div class="cmd-group-label" role="presentation">' + esc(lastSection) + '</div>';
         }
         var isSelected = idx === activeIndex;
-        var keyHtml = entry.key
-          ? '<span class="cmd-key" aria-hidden="true">' + esc(entry.key) + '</span>'
-          : '<span class="cmd-key cmd-key--repo" aria-hidden="true">' + (entry.live ? 'W' : 'G') + '</span>';
+        var keyHtml = '<span class="cmd-key" aria-hidden="true">' + esc(entry.key) + '</span>';
         var tagHtml = entry.badge
           ? '<span class="badge">' + esc(entry.badge) + '</span>'
           : '';
-        var ghBtn = entry.live && entry.repoUrl
+        var ghBtn = entry.repoUrl
           ? '<span class="cmd-dest" data-open-gh="1" title="Shift+Enter เปิด GitHub">GitHub ↗</span>'
           : '<span class="cmd-arrow" aria-hidden="true">↗</span>';
 
@@ -483,12 +272,6 @@
           ghBtn +
         '</div>';
       });
-
-      if (repoState === 'loading') {
-        html += '<div class="cmd-note">กำลังโหลด GitHub repositories เพิ่มเติม…</div>';
-      } else if (repoState === 'error') {
-        html += '<div class="cmd-note">ไม่สามารถดึงรายการ GitHub repositories ได้ในขณะนี้</div>';
-      }
 
       cmdResults.innerHTML = html;
       cmdInput.setAttribute('aria-activedescendant', 'cmd-opt-' + activeIndex);
@@ -628,67 +411,6 @@
         openExternal(target.href || target.getAttribute('href'), titleEl ? titleEl.textContent.trim() : '');
       }
     });
-
-    if (repoFilter) {
-      repoFilter.addEventListener('input', renderRepos);
-    }
-
-    function probePages(name) {
-      return fetch('https://api.github.com/repos/' + OWNER + '/' + encodeURIComponent(name) + '/pages', {
-        headers: { Accept: 'application/vnd.github+json' },
-      }).then(function (res) {
-        if (res.status === 404) return '';
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json().then(function (data) { return (data && data.html_url) || ''; });
-      }).catch(function () { return null; });
-    }
-
-    function bootRepos() {
-      var deps = {
-        owner: OWNER,
-        getCached: function (name) { return readStorage(window.sessionStorage, PAGES_CACHE_PREFIX + name); },
-        setCached: function (name, url) { writeStorage(window.sessionStorage, PAGES_CACHE_PREFIX + name, url || ''); },
-        probePages: probePages,
-      };
-
-      fetch('https://api.github.com/users/' + OWNER + '/repos?per_page=100&sort=pushed', {
-        headers: { Accept: 'application/vnd.github+json' },
-        cache: 'no-store',
-      })
-        .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        })
-        .then(function (repos) {
-          var filtered = filterAndSortRepos(repos);
-          return Promise.all(filtered.map(function (r) {
-            return resolveLink(r, deps).then(function (link) {
-              return { repo: r, link: link };
-            });
-          }));
-        })
-        .then(function (items) {
-          repoItems = items;
-          repoState = 'ready';
-          if (repoCount) repoCount.textContent = items.length + ' public · GitHub API';
-          renderLatest(items);
-          renderRepos();
-          if (cmdDialog && cmdDialog.open) renderPalette();
-        })
-        .catch(function () {
-          repoState = 'error';
-          if (repoCount) repoCount.textContent = 'GitHub API unavailable';
-          if (latestStrip) {
-            latestStrip.innerHTML =
-              '<span class="latest-prefix"><span class="latest-square" aria-hidden="true"></span>LATEST</span>' +
-              '<a class="latest-main" href="https://github.com/' + OWNER + '?tab=repositories" target="_blank" rel="noopener noreferrer">ดูการอัปเดตบน GitHub ↗</a>';
-          }
-          renderRepos();
-          if (cmdDialog && cmdDialog.open) renderPalette();
-        });
-    }
-
-    bootRepos();
   }
 
   if (document.readyState === 'loading') {
@@ -696,4 +418,4 @@
   } else {
     initApp();
   }
-})(typeof window !== 'undefined' ? window : globalThis);
+})();

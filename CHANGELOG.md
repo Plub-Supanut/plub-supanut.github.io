@@ -3,6 +3,18 @@
 All notable changes to `plub-supanut.github.io` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] — 2026-12-26
+
+### Removed
+- Removed the non-realtime `LATEST` strip from the masthead and removed the entire `03 / REPOSITORIES` section so the homepage loads instantly with zero client-side `api.github.com` calls or rate-limit staleness.
+- Removed dead GitHub API helpers (`resolveLink`, `selectLatestRepo`, `filterAndSortRepos`, `pagesUrl`, `latestIso`, `formatRelativeThaiDate`) and unused CSS selectors from `assets/app.js` and `assets/styles.css`.
+
+### Changed
+- Renumbered the footer section from `04 / ABOUT` to `03 / ABOUT`.
+- Updated the Command Palette (`⌘K` / `Ctrl K` / `/`) to group the 7 pinned tools cleanly under `01 / FINANCE` and `02 / MEDICAL`, while preserving `Shift+Enter` → GitHub on the 4 GitHub-backed tools.
+- Tightened masthead spacing and refreshed `assets/preview.png` and `assets/social-preview.png` (`1280×640`).
+- Updated metadata copy across `index.html`, `404.html`, `docs/DESIGN.md`, `README.md`, `scripts/check.mjs`, and `tests/app.test.mjs`.
+
 ## [2.0.0] — 2026-12-24
 
 ### Changed
