@@ -1,12 +1,12 @@
 # DESIGN.md — `plub-supanut.github.io` (Swiss Editorial Index)
 
-คู่มือระบบออกแบบของหน้าแรก `plub-supanut.github.io` (`v2.0.1`) — static site ไม่มี build step ค่าโทเคนทั้งหมดตรงกับ `assets/styles.css`
+คู่มือระบบออกแบบของหน้าแรก `plub-supanut.github.io` (`v2.1.0`) — static site ไม่มี build step ค่าโทเคนทั้งหมดตรงกับ `assets/styles.css`
 
 ---
 
 ## 1. ตัวตนและบทบาท
 
-- **Personal Daily Launcher (Zero-network instant static):** เปิดเครื่องมือประจำวันทั้ง 7 ตัวได้ทันทีในคลิก/แตะเดียว หรือคีย์ลัด (`1–7`, `⌘K`, `/`) โดยไม่เรียก GitHub API ฝั่ง client และเปิดแท็บใหม่เสมอ
+- **Personal Daily Launcher (Zero-network instant static):** เปิดเครื่องมือประจำวันทั้ง 9 ตัวได้ทันทีในคลิก/แตะเดียว หรือคีย์ลัด (`1–9`, `⌘K`, `/`) โดยไม่เรียก GitHub API ฝั่ง client และเปิดแท็บใหม่เสมอ
 - **ภาษาภาพ:** **Asymmetric Swiss Index Ledger** (Approach A) — พื้นขาวนวล/ดำหมึกแท้ เส้นคั่นบาง `1px` (hairline) ไม่มี blur orb ไม่มีเงาฟุ้ง ไม่มี serif และใช้สีเน้น **Swiss Vermilion** เพียงสีเดียว
 
 ## 2. โทเคนสี (WCAG AA Verified)
@@ -44,10 +44,10 @@
 
 ## 5. สัญญาการใช้งาน (Interactive & Link Rules)
 
-- **ลำดับหมวด:** `01 / FINANCE` (`1–3`) → `02 / MEDICAL` (`4–7`) → `03 / ABOUT`
+- **ลำดับหมวด:** `01 / FINANCE` (`1–3`) → `02 / MEDICAL` (`4–9`) → `03 / ABOUT`
 - **Zero-network launcher:** ไม่มีแถบ `LATEST` หรือส่วนดึง GitHub API ฝั่ง client เพื่อความเรียบและเปิดติดทันที
 - **แท็บใหม่เสมอ:** ลิงก์เครื่องมือและลิงก์ภายนอกใช้ `target="_blank" rel="noopener noreferrer"`
-- **คีย์ลัด:** `1–7` เปิดเครื่องมือหลักทันทีเมื่อโฟกัสอยู่นอกช่องพิมพ์และไม่มี modifier/dialog · `⌘K` / `Ctrl K` / `/` เปิด Command Palette แยกกลุ่ม `01 / FINANCE` และ `02 / MEDICAL` (`Enter` เปิดเว็บ, `⇧Enter` เปิด GitHub บนรายการที่มี `data-repo-url`, `Esc` ปิดทันทีแม้มีคำค้น) · หาก popup ถูกบล็อกแสดงลิงก์สำรองใน `#shortcutStatus` (`aria-live="polite"`)
+- **คีย์ลัด:** `1–9` เปิดเครื่องมือหลักทันทีเมื่อโฟกัสอยู่นอกช่องพิมพ์และไม่มี modifier/dialog · `⌘K` / `Ctrl K` / `/` เปิด Command Palette แยกกลุ่ม `01 / FINANCE` และ `02 / MEDICAL` (`Enter` เปิดเว็บ, `⇧Enter` เปิด GitHub บนรายการที่มี `data-repo-url`, `Esc` ปิดทันทีแม้มีคำค้น) · หาก popup ถูกบล็อกแสดงลิงก์สำรองใน `#shortcutStatus` (`aria-live="polite"`)
 
 ## 6. Motion & Accessibility
 

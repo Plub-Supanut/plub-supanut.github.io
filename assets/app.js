@@ -85,6 +85,10 @@
     return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
   }
 
+  function isLauncherShortcutKey(key) {
+    return /^[1-9]$/.test(String(key || ''));
+  }
+
   var exported = {
     THEME_KEY: THEME_KEY,
     esc: esc,
@@ -93,6 +97,7 @@
     nextThemeMode: nextThemeMode,
     resolveEffectiveTheme: resolveEffectiveTheme,
     shouldIgnoreShortcutEvent: shouldIgnoreShortcutEvent,
+    isLauncherShortcutKey: isLauncherShortcutKey,
   };
 
   if (typeof module !== 'undefined' && module.exports) {
@@ -401,7 +406,7 @@
         return;
       }
 
-      if (/^[1-7]$/.test(e.key)) {
+      if (isLauncherShortcutKey(e.key)) {
         var target = document.querySelector('[data-launcher-item][data-key="' + e.key + '"]');
         if (!target) return;
         e.preventDefault();

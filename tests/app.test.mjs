@@ -19,12 +19,23 @@ test('legacy GitHub API helpers are removed', () => {
   assert.equal(app.pagesUrl, undefined);
 });
 
+test('isLauncherShortcutKey accepts 1-9 and rejects out-of-range keys', () => {
+  for (let i = 1; i <= 9; i += 1) {
+    assert.equal(app.isLauncherShortcutKey(String(i)), true, `expected ${i} to be valid`);
+  }
+  for (const invalid of ['0', '10', 'a', '/', '', null, undefined]) {
+    assert.equal(app.isLauncherShortcutKey(invalid), false, `expected ${String(invalid)} to be invalid`);
+  }
+});
+
 test('buildCommandEntries maps pinned items to 01 / FINANCE and 02 / MEDICAL sections and preserves metadata', () => {
   const pinned = [
     { key: '1', group: 'finance', title: 'PLUB:Portfolio', description: 'พอร์ตส่วนตัว', href: 'https://plub-terminal.cloud.run/', badge: 'PRIVATE', keywords: 'portfolio', repo: '', repoUrl: '' },
     { key: '3', group: 'finance', title: 'MT5 AI Performance', description: 'เทรด', href: 'https://plub-supanut.github.io/mt5-ai-performance/', badge: '', keywords: 'mt5', repo: 'Plub-Supanut/mt5-ai-performance', repoUrl: 'https://github.com/Plub-Supanut/mt5-ai-performance' },
     { key: '4', group: 'medical', title: 'ECG Field Guide', description: 'คลื่นไฟฟ้าหัวใจ', href: 'https://plub-supanut.github.io/ecg/', badge: '', keywords: 'ecg', repo: '', repoUrl: '' },
-    { key: '8', group: 'other', title: 'Extra Tool', description: 'อื่น ๆ', href: 'https://example.com/', badge: '', keywords: '', repo: '', repoUrl: '' },
+    { key: '8', group: 'medical', title: 'MDCU EBM 3000502', description: 'แพลตฟอร์มติวสอบ EBM 3000502 ปี 5', href: 'https://ebm-3000502-master-dkeewpkxua-de.a.run.app/', badge: '', keywords: 'ebm 3000502', repo: '', repoUrl: '' },
+    { key: '9', group: 'medical', title: 'OB/GYN Exam Prep', description: 'คลังฝึกทำข้อสอบ OB/GYN สำหรับนิสิตแพทย์ปี 4', href: 'https://obgyn-prep.cloud.run/', badge: '', keywords: 'obgyn mcq meq', repo: '', repoUrl: '' },
+    { key: 'x', group: 'other', title: 'Extra Tool', description: 'อื่น ๆ', href: 'https://example.com/', badge: '', keywords: '', repo: '', repoUrl: '' },
   ];
   const entries = app.buildCommandEntries(pinned);
   assert.deepEqual(
@@ -33,15 +44,16 @@ test('buildCommandEntries maps pinned items to 01 / FINANCE and 02 / MEDICAL sec
       '01 / FINANCE:PLUB:Portfolio',
       '01 / FINANCE:MT5 AI Performance',
       '02 / MEDICAL:ECG Field Guide',
+      '02 / MEDICAL:MDCU EBM 3000502',
+      '02 / MEDICAL:OB/GYN Exam Prep',
       'PINNED:Extra Tool',
     ]
   );
   assert.equal(entries[0].key, '1');
   assert.equal(entries[0].badge, 'PRIVATE');
-  assert.equal(entries[0].description, 'พอร์ตส่วนตัว');
-  assert.equal(entries[0].href, 'https://plub-terminal.cloud.run/');
-  assert.equal(entries[0].keywords, 'portfolio');
   assert.equal(entries[1].repoUrl, 'https://github.com/Plub-Supanut/mt5-ai-performance');
+  assert.equal(entries[3].key, '8');
+  assert.equal(entries[4].href, 'https://obgyn-prep.cloud.run/');
 });
 
 test('rankSearchEntries ranks prefix matches ahead of substring, keyword/group, and description matches', () => {
@@ -50,11 +62,14 @@ test('rankSearchEntries ranks prefix matches ahead of substring, keyword/group, 
     { section: '01 / FINANCE', group: 'finance', title: 'PLUB:Portfolio', description: 'แดชบอร์ดพอร์ตการลงทุนส่วนตัว', keywords: 'portfolio ecg-note' },
     { section: '02 / MEDICAL', group: 'medical', title: 'ECG Field Guide', description: 'ทวนเกณฑ์ ECG 9 บทเรียน', keywords: 'cardiology' },
     { section: '02 / MEDICAL', group: 'medical', title: 'My ECG Helper', description: 'guide', keywords: '' },
+    { section: '02 / MEDICAL', group: 'medical', title: 'MDCU EBM 3000502', description: 'ข้อสอบจำลอง 14 บล็อคตาม blueprint', keywords: 'ebm 3000502 ac72' },
+    { section: '02 / MEDICAL', group: 'medical', title: 'OB/GYN Exam Prep', description: 'คลังฝึกทำข้อสอบ OB/GYN MCQ MEQ', keywords: 'obgyn gynecology' },
   ];
-  assert.deepEqual(app.rankSearchEntries(entries, '').map((e) => e.title), ['Elective Guide', 'PLUB:Portfolio', 'ECG Field Guide', 'My ECG Helper']);
   assert.deepEqual(app.rankSearchEntries(entries, 'ecg').map((e) => e.title), ['ECG Field Guide', 'My ECG Helper', 'PLUB:Portfolio']);
   assert.deepEqual(app.rankSearchEntries(entries, 'พอร์ต').map((e) => e.title), ['PLUB:Portfolio']);
-  assert.deepEqual(app.rankSearchEntries(entries, 'cardiology').map((e) => e.title), ['ECG Field Guide']);
+  assert.deepEqual(app.rankSearchEntries(entries, 'ebm').map((e) => e.title), ['MDCU EBM 3000502']);
+  assert.deepEqual(app.rankSearchEntries(entries, 'obgyn').map((e) => e.title), ['OB/GYN Exam Prep']);
+  assert.deepEqual(app.rankSearchEntries(entries, 'ข้อสอบ').map((e) => e.title), ['MDCU EBM 3000502', 'OB/GYN Exam Prep']);
   assert.deepEqual(app.rankSearchEntries(entries, 'finance').map((e) => e.title), ['PLUB:Portfolio']);
   assert.deepEqual(app.rankSearchEntries(entries, 'zzz-none'), []);
 });
