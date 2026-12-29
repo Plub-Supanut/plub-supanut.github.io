@@ -32,6 +32,7 @@ const STANDARD_FILES = [
   'docs/releases/v2.0.0.md',
   'docs/releases/v2.0.1.md',
   'docs/releases/v2.1.0.md',
+  'docs/releases/v2.2.0.md',
   '.gitignore',
   '.gitattributes',
   '.editorconfig',
@@ -52,6 +53,7 @@ const EXPECTED_LAUNCHERS = [
   { key: '7', title: 'MedUMORE Challenge Mentor', group: 'medical' },
   { key: '8', title: 'MDCU EBM 3000502', group: 'medical' },
   { key: '9', title: 'OB/GYN Exam Prep', group: 'medical' },
+  { key: '0', title: 'ICC &amp; Clinical Ethics 2569', group: 'medical' },
 ];
 
 const REQUIRED_IDS = [
@@ -158,11 +160,11 @@ function checkIndexHtml() {
   if (!html.includes('03</span> / ABOUT')) {
     fail('index.html: expected footer section renumbered to 03</span> / ABOUT');
   }
-  if (!html.includes('06 tools · MDCU')) {
-    fail('index.html: expected 02 / MEDICAL rail meta to say "06 tools · MDCU"');
+  if (!html.includes('07 tools · MDCU')) {
+    fail('index.html: expected 02 / MEDICAL rail meta to say "07 tools · MDCU"');
   }
-  if (!html.includes('กด 1–9')) {
-    fail('index.html: expected shortcut hint to say "กด 1–9"');
+  if (!html.includes('กด 1–9, 0')) {
+    fail('index.html: expected shortcut hint to say "กด 1–9, 0"');
   }
 
   for (const id of REQUIRED_IDS) {
@@ -224,8 +226,8 @@ function checkAppJs() {
       fail(`assets/app.js: contains removed GitHub API token "${token}"`);
     }
   }
-  if (js.includes('/^[1-7]$/')) {
-    fail('assets/app.js: still restricts shortcuts to /^[1-7]$/ instead of 1-9');
+  if (!js.includes('/^[0-9]$/')) {
+    fail('assets/app.js: shortcut matcher must be /^[0-9]$/ (keys 1–9 and 0)');
   }
 }
 

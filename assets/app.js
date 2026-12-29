@@ -86,7 +86,7 @@
   }
 
   function isLauncherShortcutKey(key) {
-    return /^[1-9]$/.test(String(key || ''));
+    return /^[0-9]$/.test(String(key || ''));
   }
 
   var exported = {
