@@ -19,11 +19,11 @@ test('legacy GitHub API helpers are removed', () => {
   assert.equal(app.pagesUrl, undefined);
 });
 
-test('isLauncherShortcutKey accepts 1-9 and rejects out-of-range keys', () => {
-  for (let i = 1; i <= 9; i += 1) {
+test('isLauncherShortcutKey accepts 0-9 and rejects out-of-range keys', () => {
+  for (let i = 0; i <= 9; i += 1) {
     assert.equal(app.isLauncherShortcutKey(String(i)), true, `expected ${i} to be valid`);
   }
-  for (const invalid of ['0', '10', 'a', '/', '', null, undefined]) {
+  for (const invalid of ['10', '11', 'a', '/', '', null, undefined]) {
     assert.equal(app.isLauncherShortcutKey(invalid), false, `expected ${String(invalid)} to be invalid`);
   }
 });
@@ -35,6 +35,7 @@ test('buildCommandEntries maps pinned items to 01 / FINANCE and 02 / MEDICAL sec
     { key: '4', group: 'medical', title: 'ECG Field Guide', description: 'คลื่นไฟฟ้าหัวใจ', href: 'https://plub-supanut.github.io/ecg/', badge: '', keywords: 'ecg', repo: '', repoUrl: '' },
     { key: '8', group: 'medical', title: 'MDCU EBM 3000502', description: 'แพลตฟอร์มติวสอบ EBM 3000502 ปี 5', href: 'https://ebm-3000502-master-dkeewpkxua-de.a.run.app/', badge: '', keywords: 'ebm 3000502', repo: '', repoUrl: '' },
     { key: '9', group: 'medical', title: 'OB/GYN Exam Prep', description: 'คลังฝึกทำข้อสอบ OB/GYN สำหรับนิสิตแพทย์ปี 4', href: 'https://obgyn-prep.cloud.run/', badge: '', keywords: 'obgyn mcq meq', repo: '', repoUrl: '' },
+    { key: '0', group: 'medical', title: 'ICC & Clinical Ethics 2569', description: 'คู่มือ ICC & Clinical Ethics 2569', href: 'https://plub-supanut.github.io/mdcu-icc-2569/', badge: '', keywords: 'icc clinical ethics', repo: 'Plub-Supanut/mdcu-icc-2569', repoUrl: 'https://github.com/Plub-Supanut/mdcu-icc-2569' },
     { key: 'x', group: 'other', title: 'Extra Tool', description: 'อื่น ๆ', href: 'https://example.com/', badge: '', keywords: '', repo: '', repoUrl: '' },
   ];
   const entries = app.buildCommandEntries(pinned);
@@ -46,6 +47,7 @@ test('buildCommandEntries maps pinned items to 01 / FINANCE and 02 / MEDICAL sec
       '02 / MEDICAL:ECG Field Guide',
       '02 / MEDICAL:MDCU EBM 3000502',
       '02 / MEDICAL:OB/GYN Exam Prep',
+      '02 / MEDICAL:ICC & Clinical Ethics 2569',
       'PINNED:Extra Tool',
     ]
   );
@@ -54,6 +56,9 @@ test('buildCommandEntries maps pinned items to 01 / FINANCE and 02 / MEDICAL sec
   assert.equal(entries[1].repoUrl, 'https://github.com/Plub-Supanut/mt5-ai-performance');
   assert.equal(entries[3].key, '8');
   assert.equal(entries[4].href, 'https://obgyn-prep.cloud.run/');
+  assert.equal(entries[5].key, '0');
+  assert.equal(entries[5].section, '02 / MEDICAL');
+  assert.equal(entries[5].repoUrl, 'https://github.com/Plub-Supanut/mdcu-icc-2569');
 });
 
 test('rankSearchEntries ranks prefix matches ahead of substring, keyword/group, and description matches', () => {
